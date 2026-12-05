@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="120" viewBox="0 0 340 120" role="img" aria-label="cflag">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="24" fill="url(#g)"/>
+  <rect x="30" y="26" width="7" height="72" rx="3.5" fill="#fff"/>
+  <circle cx="33.5" cy="26" r="6" fill="#f59e0b"/>
+  <path d="M37 32 C56 24 68 40 94 32 L94 72 C68 80 56 64 37 72 Z" fill="#fff"/>
+  <g fill="#4f46e5">
+    <rect x="49" y="50" width="15" height="6" rx="3"/>
+    <rect x="69" y="50" width="15" height="6" rx="3"/>
+  </g>
+  <text x="140" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="62" font-weight="700" letter-spacing="-1"><tspan fill="#f0f6fc">c</tspan><tspan fill="#8b949e">flag</tspan></text>
+</svg>

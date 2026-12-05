@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="cflag" width="640">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
+    <img src="images/logo-light.svg" alt="cflag" width="340">
+  </picture>
 </p>
 
 # cflag
