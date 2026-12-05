@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="cflag" width="640">
+</p>
+
 # cflag
 
 [English](../README.md)
