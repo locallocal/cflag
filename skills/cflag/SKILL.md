@@ -20,6 +20,10 @@ Pick one, preferring CMake when the project already uses it:
   tag or commit, never a moving branch.
 - **Copy the header**: copy `include/cflag.h` into the project's include path.
   Only do this when the project has no build system that can add a dependency.
+- **C++20 module**: only when the project already uses C++20 modules. Set
+  `CFLAG_BUILD_MODULE=ON` before `add_subdirectory`, link `cflag::module`
+  instead of `cflag::cflag`, and write `import cflag;` after the standard
+  `#include`s. Needs CMake 3.28+ with the Ninja or Visual Studio generator.
 
 `cflag::cflag` is an INTERFACE target: it adds the include directory and the
 C++11 requirement, nothing to link. Subprojects get the example and tests

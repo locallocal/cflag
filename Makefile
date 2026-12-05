@@ -4,10 +4,10 @@ EXAMPLE_BIN := build/bin/example
 ARGS ?= --help
 FLAG_FILE_ARGS ?=
 
-SOURCE_DIRS := include example tests skills
-SOURCES := $(shell find $(SOURCE_DIRS) -type f \( -name '*.h' -o -name '*.hpp' -o -name '*.cc' -o -name '*.cpp' \))
+SOURCE_DIRS := include modules example tests skills
+SOURCES := $(shell find $(SOURCE_DIRS) -type f \( -name '*.h' -o -name '*.hpp' -o -name '*.cc' -o -name '*.cpp' -o -name '*.cppm' \))
 
-.PHONY: all release debug test cov clean example example-json example-yaml example-gflags format format-check help
+.PHONY: all release debug test cov module module-test clean example example-json example-yaml example-gflags format format-check help
 
 all: release
 
@@ -22,6 +22,12 @@ test:
 
 cov:
 	$(BUILD_SCRIPT) --cov
+
+module:
+	$(BUILD_SCRIPT) --module
+
+module-test:
+	$(BUILD_SCRIPT) --module-test
 
 clean:
 	$(BUILD_SCRIPT) --clean
@@ -58,6 +64,8 @@ help:
 	@echo "  debug         Build debug"
 	@echo "  test          Build and run tests"
 	@echo "  cov           Build, run tests and generate coverage"
+	@echo "  module        Build the C++20 module and its example (Ninja, CMake 3.28+)"
+	@echo "  module-test   Build and run tests, including the C++20 module tests"
 	@echo "  clean         Remove build and coverage directories"
 	@echo "  example       Build and run the example (ARGS=\"--help\")"
 	@echo "  example-json  Build and run the JSON flag file example (FLAG_FILE_ARGS=\"\")"

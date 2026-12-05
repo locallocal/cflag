@@ -19,6 +19,7 @@
 - 严格校验参数值，拒绝非法值和仅部分转换成功的值。
 - 通过 `flag_traits<T>` 扩展自定义类型。
 - 兼容 C++11，并保证多个翻译单元共享同一份全局参数状态。
+- 可选的 C++20 命名模块：`import cflag;`。
 
 ## 环境要求
 
@@ -188,6 +189,42 @@ target_link_libraries(your_target PRIVATE cflag::cflag)
 | `CFLAG_BUILD_EXAMPLE` | 顶层构建时开启 | 构建示例程序。 |
 | `CFLAG_BUILD_TESTS` | 关闭 | 构建 GoogleTest 测试。 |
 | `CFLAG_ENABLE_COVERAGE` | 关闭 | 启用 GCC/Clang 覆盖率插桩。 |
+| `CFLAG_BUILD_MODULE` | 关闭 | 构建 C++20 命名模块 target `cflag::module`。 |
+
+### C++20 模块
+
+[`modules/cflag.cppm`](../modules/cflag.cppm) 以命名模块 `cflag` 导出公共
+API。它包装 `cflag.h` 而不是复制一份实现，因此模块和头文件指向同一组实体：
+同一个程序里可以混用 `import cflag;` 和 `#include "cflag.h"`，二者共享同一个
+全局 flag set。
+
+构建模块需要 CMake 3.28 及以上、Ninja 或 Visual Studio 生成器，以及支持
+C++20 模块的编译器（GCC 14+、Clang 17+、MSVC 19.34+）。
+
+```cmake
+set(CFLAG_BUILD_MODULE ON)
+add_subdirectory(path/to/cflag)
+target_link_libraries(your_target PRIVATE cflag::module)
+```
+
+```cpp
+#include <iostream>
+#include <string>
+
+import cflag;
+
+int main(int argc, char *argv[]) {
+    int port = 0;
+    cflag::varp(&port, "port", "p", 8080, "server port.");
+    cflag::parse(argc, argv);
+    std::cout << "port: " << port << '\n';
+}
+```
+
+模块只导出 `cflag` 命名空间的 API，不导出标准库：用到的标准头文件需要自行
+包含（或使用 `import std;`）。自定义类型的注册方式与头文件相同，即特化
+`cflag::flag_traits<T>`。完整示例见
+[`example/example_module.cc`](../example/example_module.cc)。
 
 ## API
 
@@ -345,7 +382,9 @@ cp -r path/to/cflag/skills/cflag ~/.claude/skills/cflag
 ./build.sh --debug     # Debug 示例
 ./build.sh --test      # 构建并运行测试
 ./build.sh --cov       # 运行测试并在 cov/ 生成 HTML 覆盖率报告
-./build.sh --clean     # 删除 build/ 和 cov/
+./build.sh --module    # 在 build-module/ 构建 C++20 模块及其示例
+./build.sh --module-test # 在 build-module/ 构建并运行测试（含模块测试）
+./build.sh --clean     # 删除 build/、build-module/ 和 cov/
 ```
 
 不使用辅助脚本时：
