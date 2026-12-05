@@ -15,3 +15,13 @@ target_link_libraries(cflag-test PRIVATE GTest::Main cflag::cflag)
 
 include(GoogleTest)
 gtest_discover_tests(cflag-test)
+
+if (CFLAG_BUILD_MODULE)
+    add_executable(cflag-module-test
+        test_cflag_module.cc
+        test_cflag_module_header.cc
+    )
+    target_link_libraries(cflag-module-test PRIVATE GTest::Main cflag::module)
+    set_target_properties(cflag-module-test PROPERTIES CXX_EXTENSIONS OFF)
+    gtest_discover_tests(cflag-module-test)
+endif()

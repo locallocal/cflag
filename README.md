@@ -23,6 +23,7 @@ fixed-width integer aliases, and strings out of the box, while
 - Strict value validation: malformed or partially parsed values are rejected.
 - Extensible conversion through `flag_traits<T>`.
 - C++11-compatible global state shared safely across translation units.
+- Optional C++20 named module: `import cflag;`.
 
 ## Requirements
 
@@ -210,6 +211,43 @@ Available CMake options:
 | `CFLAG_BUILD_EXAMPLE` | On for top-level builds | Build the example program. |
 | `CFLAG_BUILD_TESTS` | Off | Build the GoogleTest test suite. |
 | `CFLAG_ENABLE_COVERAGE` | Off | Enable GCC/Clang coverage instrumentation. |
+| `CFLAG_BUILD_MODULE` | Off | Build the C++20 named module target `cflag::module`. |
+
+### C++20 module
+
+[`modules/cflag.cppm`](modules/cflag.cppm) exports the public API as the named
+module `cflag`. It wraps `cflag.h` instead of copying it, so the module and the
+header name the same entities: translation units that `import cflag;` and ones
+that `#include "cflag.h"` can be mixed in one program and share the same global
+flag set.
+
+Building it requires CMake 3.28 or newer, the Ninja or Visual Studio generator,
+and a compiler with C++20 module support (GCC 14+, Clang 17+, MSVC 19.34+).
+
+```cmake
+set(CFLAG_BUILD_MODULE ON)
+add_subdirectory(path/to/cflag)
+target_link_libraries(your_target PRIVATE cflag::module)
+```
+
+```cpp
+#include <iostream>
+#include <string>
+
+import cflag;
+
+int main(int argc, char *argv[]) {
+    int port = 0;
+    cflag::varp(&port, "port", "p", 8080, "server port.");
+    cflag::parse(argc, argv);
+    std::cout << "port: " << port << '\n';
+}
+```
+
+The module exports only the `cflag` namespace API, not the standard library:
+include the standard headers you use (or `import std;`). Custom types are
+registered the same way as with the header, by specializing
+`cflag::flag_traits<T>`. See [`example/example_module.cc`](example/example_module.cc).
 
 ## API
 
@@ -375,7 +413,9 @@ The helper script configures and builds the appropriate CMake targets:
 ./build.sh --debug     # Debug example
 ./build.sh --test      # Build and run tests
 ./build.sh --cov       # Tests and HTML coverage report in cov/
-./build.sh --clean     # Remove build/ and cov/
+./build.sh --module    # C++20 module and its example in build-module/
+./build.sh --module-test # Tests, including the module tests, in build-module/
+./build.sh --clean     # Remove build/, build-module/ and cov/
 ```
 
 Without the helper script:
